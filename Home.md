@@ -1,8 +1,10 @@
-Welcome to the power_line_walker wiki!
-### GoogleMapのプロパティ
 
+## FlutterでGoogleMapsを扱う
+
+### import内容
 `import 'package:google_maps_flutter/google_maps_flutter.dart';`
 
+### GoogleMapクラスのプロパティ
 
 #### mapType:
 - 地図のタイプを変更する
@@ -17,17 +19,25 @@ Welcome to the power_line_walker wiki!
 #### polylines: Set<Polyline>
 - 線を引く
 
-Set<Polygon> polygons;
+#### polygons: Set<Polygon>
+- 多角形を描画する
 
-  /// Polylines to be placed on the map.
-  final Set<Polyline> polylines;
-
-  /// Circles to be placed on the map.
-  final Set<Circle> circles;
+#### circles: Set<Circle>
+- 円を描画する
 
 ### GoogleMapを用いたページのスクロール操作が上手くいかないとき
 
 `webGestureHandling: WebGestureHandling.greedy,`を追加する
+
+### コンストラクタ引数で「必須でない引数」を定義する
+
+- requiredを外し、当該変数をNullable（?付き）で定義する。（名前付き引数の場合は{}で括る）
+
+```
+  AddPowerLinePoint({required this.title, this.latlng});
+  final String title;
+  LatLng? latlng;
+```
 
 ### 参考演算子でWidgetを切りかえ
 
